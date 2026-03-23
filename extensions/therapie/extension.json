@@ -1,0 +1,30 @@
+{
+  "id": "therapie",
+  "name": "Psychotherapie",
+  "version": "1.0",
+  "beschreibung": "Erweiterung für psychotherapeutische Praxen",
+  "aktiviert": true,
+  
+  "sichtbare_workflows": [
+    "transkription-bericht",
+    "dokument-klassifizierung",
+    "rag-abfrage",
+    "chat-assistent"
+  ],
+  
+  "prompt_overrides": {
+    "transkription-bericht": "prompts/sitzungsbericht.txt",
+    "erstgespraech": "prompts/erstgespraech.txt"
+  },
+  
+  "prompt_variablen": {
+    "berichtsformat": "ICD-10 konform",
+    "fachsprache": "psychotherapeutisch",
+    "pflichtabschnitte": ["Anlass", "Verlauf", "Interventionen", "Nächste Schritte"]
+  },
+  
+  "ui": {
+    "titel": "Therapie-Assistent",
+    "willkommenstext": "Willkommen in Ihrem KI-Assistenten für die Psychotherapiepraxis"
+  }
+}

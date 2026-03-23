@@ -1,0 +1,29 @@
+{
+  "id": "audio-transkription",
+  "name": "Audio Transkription + Bericht",
+  "beschreibung": "Audio-Datei mit Whisper transkribieren und strukturierten Bericht mit Ollama erstellen",
+  "icon": "🎙️",
+  "webhook_id": "audio-transkription",
+  "kategorie": "dokumentation",
+  "aktiv": true,
+  
+  "parameter": [
+    {
+      "id": "dateipfad",
+      "label": "Audio-Datei Pfad",
+      "typ": "text",
+      "placeholder": "/data/shared/eingang/audio.mp3",
+      "pflichtfeld": true,
+      "hilfe": "Vollständiger Pfad zur Audio-Datei (mp3, wav, m4a, mp4)"
+    },
+    {
+      "id": "modell",
+      "label": "Whisper Modell",
+      "typ": "auswahl",
+      "optionen": ["tiny", "base", "small", "medium", "large-v3", "turbo"],
+      "standard": "large-v3",
+      "pflichtfeld": false,
+      "hilfe": "Größeres Modell = bessere Qualität, aber langsamer"
+    }
+  ]
+}

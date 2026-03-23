@@ -1,0 +1,18 @@
+{
+  "id": "test-plugin",
+  "name": "Test Plugin",
+  "beschreibung": "Ein einfaches Test-Plugin zum Ausprobieren",
+  "icon": "🧪",
+  "webhook_id": "test-plugin",
+  "kategorie": "test",
+  "aktiv": true,
+  
+  "parameter": [
+    {
+      "id": "nachricht",
+      "label": "Nachricht",
+      "typ": "text",
+      "pflichtfeld": true
+    }
+  ]
+}

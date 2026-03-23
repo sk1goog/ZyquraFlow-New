@@ -1,0 +1,25 @@
+{
+  "id": "basis",
+  "name": "Basis",
+  "version": "1.0",
+  "beschreibung": "Standard-Extension ohne Branchenfokus",
+  "aktiviert": true,
+  
+  "sichtbare_workflows": [
+    "dokument-klassifizierung",
+    "rag-abfrage",
+    "chat-assistent"
+  ],
+  
+  "prompt_overrides": {},
+  
+  "prompt_variablen": {
+    "berichtsformat": "Standard",
+    "fachsprache": "allgemein"
+  },
+  
+  "ui": {
+    "titel": "KI-Assistent",
+    "willkommenstext": "Willkommen bei ZyquraFlow - Ihrer lokalen KI-Plattform"
+  }
+}

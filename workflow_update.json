@@ -1,0 +1,92 @@
+{
+  "name": "Audio Transkription",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "audio-transkription",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "webhook-1",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [256, 304],
+      "webhookId": "audio-transkription"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8000/api/transcribe",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { dateipfad: $json.body.dateipfad, modell: $json.body.modell || 'small' } }}",
+        "options": {
+          "timeout": 900000
+        }
+      },
+      "id": "transcribe-http-1",
+      "name": "Whisper Transkription",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [464, 304]
+    },
+    {
+      "parameters": {
+        "operation": "getFileAsString",
+        "filePath": "={{ $json.transkript_datei }}",
+        "options": {}
+      },
+      "id": "read-1",
+      "name": "Transkript lesen",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [656, 304]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:11434/api/generate",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { model: 'qwen2.5:14b-instruct', prompt: 'Du bist ein professioneller Assistent. Erstelle einen strukturierten Bericht auf Deutsch aus folgendem Transkript. Gliedere in:\\n\\n1. Zusammenfassung (3-5 Sätze)\\n2. Hauptthemen\\n3. Wichtige Punkte\\n4. Nächste Schritte (falls erkennbar)\\n\\nTranskript:\\n' + $json.data, stream: false } }}",
+        "options": {}
+      },
+      "id": "http-1",
+      "name": "Ollama Bericht",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [864, 304]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { success: true, transkript: $('Transkript lesen').item.json.data, bericht: $json.response, dateipfad: $('Webhook').item.json.body.dateipfad } }}",
+        "options": {}
+      },
+      "id": "respond-1",
+      "name": "Respond to Webhook",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [1056, 304]
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [[{ "node": "Whisper Transkription", "type": "main", "index": 0 }]]
+    },
+    "Whisper Transkription": {
+      "main": [[{ "node": "Transkript lesen", "type": "main", "index": 0 }]]
+    },
+    "Transkript lesen": {
+      "main": [[{ "node": "Ollama Bericht", "type": "main", "index": 0 }]]
+    },
+    "Ollama Bericht": {
+      "main": [[{ "node": "Respond to Webhook", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
