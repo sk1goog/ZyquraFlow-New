@@ -1,0 +1,10 @@
+.DS_Store
+
+# Generated runtime data
+/data/eingang/*
+!/data/eingang/.gitkeep
+/data/berichte/*
+!/data/berichte/.gitkeep
+
+# Local helper artifacts
+workflow_update.json
