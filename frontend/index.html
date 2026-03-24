@@ -39,60 +39,230 @@
             opacity: 0.9;
         }
 
-        .plugins-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 1.5rem;
-            margin-top: 2rem;
-        }
-
-        .plugin-card {
+        .input-zone {
             background: white;
             border-radius: 12px;
-            padding: 1.5rem;
+            padding: 1.75rem;
             box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-            transition: transform 0.2s, box-shadow 0.2s;
-            cursor: pointer;
+            max-width: 900px;
+            margin: 0 auto;
         }
 
-        .plugin-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 8px 12px rgba(0, 0, 0, 0.15);
+        .results-zone {
+            background: white;
+            border-radius: 12px;
+            padding: 1.75rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            max-width: 900px;
+            margin: 1.2rem auto 0;
         }
 
-        .plugin-icon {
-            font-size: 2.5rem;
+        .execution-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+        }
+
+        .execution-item {
+            border: 1px solid #e6e8f3;
+            border-radius: 8px;
+            padding: 0.75rem;
+            background: #fcfcff;
+        }
+
+        .execution-item-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+        }
+
+        .execution-name {
+            color: #333;
+            font-size: 0.93rem;
+            word-break: break-word;
+        }
+
+        .execution-status {
+            font-size: 0.78rem;
+            font-weight: 700;
+            border-radius: 999px;
+            padding: 0.2rem 0.55rem;
+            white-space: nowrap;
+        }
+
+        .execution-status.queued {
+            color: #596280;
+            background: #e9edf8;
+        }
+
+        .execution-status.running {
+            color: #8a5400;
+            background: #fff3d6;
+        }
+
+        .execution-status.success {
+            color: #126144;
+            background: #dff7ec;
+        }
+
+        .execution-status.error {
+            color: #9a2533;
+            background: #ffe4e8;
+        }
+
+        .execution-meta {
+            margin-top: 0.4rem;
+            color: #666;
+            font-size: 0.84rem;
+        }
+
+        .execution-error {
+            margin-top: 0.35rem;
+            color: #a73342;
+            font-size: 0.82rem;
+            word-break: break-word;
+        }
+
+        .execution-output {
+            margin-top: 0.45rem;
+            color: #3f4567;
+            font-size: 0.83rem;
+            word-break: break-word;
+        }
+
+        .execution-actions {
+            margin-top: 0.5rem;
+            display: flex;
+            gap: 0.45rem;
+            flex-wrap: wrap;
+        }
+
+        .execution-actions button {
+            padding: 0.35rem 0.6rem;
+            font-size: 0.8rem;
+        }
+
+        .section-title {
+            font-size: 1.2rem;
+            color: #222;
+            margin-bottom: 0.75rem;
+        }
+
+        .section-description {
+            color: #666;
+            margin-bottom: 1.25rem;
+            line-height: 1.45;
+        }
+
+        .field {
             margin-bottom: 1rem;
         }
 
-        .plugin-name {
-            font-size: 1.3rem;
+        .field label {
+            display: block;
             font-weight: 600;
             color: #333;
-            margin-bottom: 0.5rem;
+            margin-bottom: 0.45rem;
         }
 
-        .plugin-description {
-            color: #666;
+        .field input[type="text"],
+        .field select {
+            width: 100%;
+            border: 1px solid #d0d4e3;
+            border-radius: 8px;
+            padding: 0.65rem 0.75rem;
             font-size: 0.95rem;
-            line-height: 1.5;
         }
 
-        .plugin-category {
-            display: inline-block;
+        .field.checkbox-field {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .field.checkbox-field label {
+            margin: 0;
+            font-weight: 500;
+        }
+
+        .drop-zone {
+            border: 2px dashed #8f99c5;
+            border-radius: 10px;
+            padding: 1.4rem;
+            text-align: center;
+            background: #f9faff;
+            color: #4b5180;
+            margin-bottom: 1rem;
+            transition: border-color 0.2s, background 0.2s;
+        }
+
+        .drop-zone.dragover {
+            border-color: #5964a7;
+            background: #edf0ff;
+        }
+
+        .button-row {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+        }
+
+        button {
+            border: none;
+            border-radius: 8px;
+            padding: 0.65rem 1rem;
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: 600;
             background: #667eea;
             color: white;
-            padding: 0.25rem 0.75rem;
-            border-radius: 12px;
-            font-size: 0.8rem;
-            margin-top: 1rem;
+        }
+
+        button.secondary {
+            background: #e8ebfb;
+            color: #2f3767;
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .selected-files {
+            border: 1px solid #e6e8f3;
+            border-radius: 8px;
+            max-height: 180px;
+            overflow: auto;
+            padding: 0.75rem;
+            margin-bottom: 1rem;
+            background: #fcfcff;
+        }
+
+        .selected-files ul {
+            list-style: none;
+        }
+
+        .selected-files li {
+            padding: 0.25rem 0;
+            color: #444;
+            font-size: 0.92rem;
+        }
+
+        .helper-text {
+            font-size: 0.85rem;
+            color: #6c739b;
+            margin-top: -0.4rem;
+            margin-bottom: 0.8rem;
         }
 
         .loading {
             text-align: center;
-            color: white;
-            font-size: 1.2rem;
-            padding: 2rem;
+            color: #333;
+            font-size: 1.05rem;
+            padding: 1rem;
         }
 
         .error {
@@ -112,6 +282,7 @@
             border-radius: 8px;
             box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
             display: none;
+            max-width: 420px;
         }
 
         .status.show {
@@ -126,8 +297,8 @@
             <p class="subtitle">Ihre lokale KI-Plattform</p>
         </header>
 
-        <div id="plugins-container">
-            <div class="loading">Lade Plugins...</div>
+        <div id="input-zone-container" class="input-zone">
+            <div class="loading">Lade Workflows...</div>
         </div>
     </div>
 
@@ -135,85 +306,788 @@
 
     <script>
         const API_URL = 'http://localhost:8000';
+        let workflows = [];
+        let selectedWorkflow = null;
+        let selectedFiles = [];
+        let parameterValues = {};
+        let executionItems = [];
+        let executionTimer = null;
+        let transcriptionWorkflowSynced = false;
 
-        async function loadPlugins() {
-            const container = document.getElementById('plugins-container');
+        async function loadWorkflows() {
+            const container = document.getElementById('input-zone-container');
             
             try {
-                const response = await fetch(`${API_URL}/api/plugins`);
+                const response = await fetch(`${API_URL}/api/workflows/configs`);
                 if (!response.ok) throw new Error('API nicht erreichbar');
                 
                 const data = await response.json();
-                const plugins = data.plugins || [];
+                workflows = data.workflows || [];
 
-                if (plugins.length === 0) {
-                    container.innerHTML = '<div class="loading">Keine Plugins gefunden. Fügen Sie Plugin-Definitionen in plugins/definitions/ hinzu.</div>';
+                if (workflows.length === 0) {
+                    container.innerHTML = '<div class="loading">Keine Workflow-Configs gefunden. Fügen Sie JSON-Dateien in workflows/ hinzu.</div>';
                     return;
                 }
 
-                const grid = document.createElement('div');
-                grid.className = 'plugins-grid';
+                container.innerHTML = `
+                    <h2 class="section-title">Eingang</h2>
+                    <p class="section-description">Wähle einen Workflow, setze Parameter und füge Dateien oder Ordner hinzu.</p>
 
-                plugins.forEach(plugin => {
-                    const card = createPluginCard(plugin);
-                    grid.appendChild(card);
-                });
+                    <div class="field">
+                        <label for="workflow-select">Workflow-Auswahl</label>
+                        <select id="workflow-select"></select>
+                    </div>
 
-                container.innerHTML = '';
-                container.appendChild(grid);
+                    <div id="workflow-description" class="helper-text"></div>
+
+                    <div id="parameters-container"></div>
+
+                    <div class="drop-zone" id="drop-zone">
+                        Dateien oder Ordner hier hineinziehen
+                    </div>
+
+                    <div class="button-row">
+                        <button class="secondary" id="select-files-btn" type="button">Dateien auswählen</button>
+                        <button class="secondary" id="select-folder-btn" type="button">Ordner auswählen</button>
+                    </div>
+
+                    <input id="file-input" type="file" multiple hidden />
+                    <input id="folder-input" type="file" multiple webkitdirectory directory hidden />
+
+                    <div class="selected-files" id="selected-files"></div>
+
+                    <button id="start-button" type="button" disabled>Pipeline starten</button>
+
+                    <div class="results-zone">
+                        <h2 class="section-title">Ergebnisse</h2>
+                        <p class="section-description">Status je Datei während und nach der Ausführung.</p>
+                        <div class="button-row">
+                            <button class="secondary" id="clear-results-btn" type="button">Liste leeren</button>
+                        </div>
+                        <div id="execution-results"></div>
+                    </div>
+                `;
+
+                setupWorkflowSelect();
+                setupInputHandlers();
+                updateStartButtonState();
+                renderExecutionList();
 
             } catch (error) {
                 container.innerHTML = `
                     <div class="error">
-                        <strong>Fehler beim Laden der Plugins:</strong><br>
+                        <strong>Fehler beim Laden der Workflows:</strong><br>
                         ${error.message}<br><br>
-                        Stellen Sie sicher, dass das Backend läuft: <code>cd backend && uvicorn main:app --reload</code>
+                        Stellen Sie sicher, dass das Backend läuft: <code>uvicorn main:app --reload</code>
                     </div>
                 `;
             }
         }
 
-        function createPluginCard(plugin) {
-            const card = document.createElement('div');
-            card.className = 'plugin-card';
-            
-            card.innerHTML = `
-                <div class="plugin-icon">${plugin.icon || '🔧'}</div>
-                <div class="plugin-name">${plugin.name}</div>
-                <div class="plugin-description">${plugin.beschreibung || ''}</div>
-                ${plugin.kategorie ? `<span class="plugin-category">${plugin.kategorie}</span>` : ''}
-            `;
+        function setupWorkflowSelect() {
+            const select = document.getElementById('workflow-select');
+            select.innerHTML = workflows
+                .map(workflow => `<option value="${workflow.id}">${workflow.name}</option>`)
+                .join('');
 
-            card.addEventListener('click', () => executePlugin(plugin));
-            
-            return card;
+            select.addEventListener('change', (event) => {
+                setSelectedWorkflow(event.target.value);
+            });
+
+            if (workflows.length > 0) {
+                setSelectedWorkflow(workflows[0].id);
+                select.value = workflows[0].id;
+            }
         }
 
-        async function executePlugin(plugin) {
-            showStatus(`Führe ${plugin.name} aus...`, 'info');
+        function setSelectedWorkflow(workflowId) {
+            selectedWorkflow = workflows.find(workflow => workflow.id === workflowId) || null;
+            parameterValues = createParameterDefaults(selectedWorkflow);
 
-            try {
-                const response = await fetch(`${API_URL}/api/workflows/execute`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                    },
-                    body: JSON.stringify({
-                        workflow_id: plugin.webhook_id || plugin.id,
-                        params: {}
-                    })
+            if (selectedWorkflow) {
+                selectedFiles = selectedFiles.filter(file => isAcceptedFileType(file));
+            } else {
+                selectedFiles = [];
+            }
+
+            renderWorkflowDescription();
+            renderParameters();
+            updateInputAcceptAttribute();
+            renderSelectedFiles();
+            updateStartButtonState();
+        }
+
+        function renderWorkflowDescription() {
+            const description = document.getElementById('workflow-description');
+            if (!selectedWorkflow) {
+                description.textContent = '';
+                return;
+            }
+
+            const accepted = (selectedWorkflow.acceptedFileTypes || []).join(', ');
+            description.textContent = `${selectedWorkflow.description || ''}${accepted ? ` | Erlaubte Typen: ${accepted}` : ''}`;
+        }
+
+        function createParameterDefaults(workflow) {
+            const defaults = {};
+            (workflow?.parameters || []).forEach(param => {
+                if (param.type === 'dropdown') {
+                    defaults[param.key] = param.options?.[0] || '';
+                } else if (param.type === 'checkbox') {
+                    defaults[param.key] = false;
+                } else {
+                    defaults[param.key] = '';
+                }
+            });
+            return defaults;
+        }
+
+        function renderParameters() {
+            const container = document.getElementById('parameters-container');
+            const parameters = selectedWorkflow?.parameters || [];
+
+            if (parameters.length === 0) {
+                container.innerHTML = '<div class="helper-text">Für diesen Workflow sind keine Parameter definiert.</div>';
+                return;
+            }
+
+            container.innerHTML = '';
+
+            parameters.forEach(param => {
+                const field = document.createElement('div');
+                field.className = param.type === 'checkbox' ? 'field checkbox-field' : 'field';
+
+                if (param.type === 'checkbox') {
+                    const input = document.createElement('input');
+                    input.type = 'checkbox';
+                    input.id = `param-${param.key}`;
+                    input.checked = Boolean(parameterValues[param.key]);
+                    input.addEventListener('change', (event) => {
+                        parameterValues[param.key] = event.target.checked;
+                    });
+
+                    const label = document.createElement('label');
+                    label.setAttribute('for', input.id);
+                    label.textContent = param.label;
+
+                    field.appendChild(input);
+                    field.appendChild(label);
+                    container.appendChild(field);
+                    return;
+                }
+
+                const label = document.createElement('label');
+                label.setAttribute('for', `param-${param.key}`);
+                label.textContent = param.label;
+                field.appendChild(label);
+
+                let input;
+
+                if (param.type === 'dropdown') {
+                    input = document.createElement('select');
+                    (param.options || []).forEach(option => {
+                        const optionElement = document.createElement('option');
+                        optionElement.value = option;
+                        optionElement.textContent = option;
+                        input.appendChild(optionElement);
+                    });
+                    input.value = parameterValues[param.key] || '';
+                } else {
+                    input = document.createElement('input');
+                    input.type = 'text';
+                    input.value = parameterValues[param.key] || '';
+                }
+
+                input.id = `param-${param.key}`;
+                input.addEventListener('input', (event) => {
+                    parameterValues[param.key] = event.target.value;
                 });
 
-                const result = await response.json();
-                
-                if (result.success === false) {
-                    showStatus(`Fehler: ${result.error}`, 'error');
+                field.appendChild(input);
+                container.appendChild(field);
+            });
+        }
+
+        function setupInputHandlers() {
+            const dropZone = document.getElementById('drop-zone');
+            const fileInput = document.getElementById('file-input');
+            const folderInput = document.getElementById('folder-input');
+            const selectFilesButton = document.getElementById('select-files-btn');
+            const selectFolderButton = document.getElementById('select-folder-btn');
+            const startButton = document.getElementById('start-button');
+            const clearResultsButton = document.getElementById('clear-results-btn');
+            const executionResults = document.getElementById('execution-results');
+
+            dropZone.addEventListener('dragover', (event) => {
+                event.preventDefault();
+                dropZone.classList.add('dragover');
+            });
+
+            dropZone.addEventListener('dragleave', () => {
+                dropZone.classList.remove('dragover');
+            });
+
+            dropZone.addEventListener('drop', async (event) => {
+                event.preventDefault();
+                dropZone.classList.remove('dragover');
+                const droppedFiles = await extractDroppedFiles(event.dataTransfer);
+                addFiles(droppedFiles);
+            });
+
+            selectFilesButton.addEventListener('click', () => fileInput.click());
+            selectFolderButton.addEventListener('click', () => folderInput.click());
+
+            fileInput.addEventListener('change', (event) => {
+                addFiles(Array.from(event.target.files || []));
+                event.target.value = '';
+            });
+
+            folderInput.addEventListener('change', (event) => {
+                addFiles(Array.from(event.target.files || []));
+                event.target.value = '';
+            });
+
+            startButton.addEventListener('click', () => startPipeline());
+
+            if (clearResultsButton) {
+                clearResultsButton.addEventListener('click', () => {
+                    executionItems = [];
+                    renderExecutionList();
+                });
+            }
+
+            if (executionResults) {
+                executionResults.addEventListener('click', async (event) => {
+                    const copyButton = event.target.closest('.copy-path-btn');
+                    const openButton = event.target.closest('.open-file-btn');
+
+                    if (copyButton) {
+                        const pathValue = copyButton.getAttribute('data-path') || '';
+                        if (!pathValue) {
+                            showStatus('Kein Ergebnispfad vorhanden.', 'error');
+                            return;
+                        }
+
+                        try {
+                            await navigator.clipboard.writeText(pathValue);
+                            showStatus('Ergebnispfad in Zwischenablage kopiert.', 'success');
+                        } catch {
+                            showStatus('Kopieren fehlgeschlagen.', 'error');
+                        }
+                        return;
+                    }
+
+                    if (openButton) {
+                        const pathValue = openButton.getAttribute('data-path') || '';
+                        if (!pathValue) {
+                            showStatus('Kein Ergebnispfad vorhanden.', 'error');
+                            return;
+                        }
+
+                        const readUrl = `${API_URL}/api/files/read?path=${encodeURIComponent(pathValue)}`;
+                        window.open(readUrl, '_blank', 'noopener,noreferrer');
+                    }
+                });
+            }
+
+            updateInputAcceptAttribute();
+            renderSelectedFiles();
+        }
+
+        async function extractDroppedFiles(dataTransfer) {
+            const items = Array.from(dataTransfer.items || []);
+            if (items.length === 0) {
+                return Array.from(dataTransfer.files || []);
+            }
+
+            const supportsEntries = items.some(item => item.webkitGetAsEntry);
+            if (!supportsEntries) {
+                return Array.from(dataTransfer.files || []);
+            }
+
+            const nested = await Promise.all(
+                items
+                    .map(item => item.webkitGetAsEntry && item.webkitGetAsEntry())
+                    .filter(Boolean)
+                    .map(entry => readEntry(entry))
+            );
+            const files = nested.flat();
+
+            if (files.length > 0) {
+                return files;
+            }
+
+            return Array.from(dataTransfer.files || []);
+        }
+
+        function readEntry(entry) {
+            if (entry.isFile) {
+                return new Promise(resolve => {
+                    entry.file(
+                        file => resolve([file]),
+                        () => resolve([])
+                    );
+                });
+            }
+
+            if (entry.isDirectory) {
+                return new Promise(resolve => {
+                    const reader = entry.createReader();
+                    const children = [];
+
+                    function readBatch() {
+                        reader.readEntries(async entries => {
+                            if (entries.length === 0) {
+                                const nested = await Promise.all(children.map(child => readEntry(child)));
+                                resolve(nested.flat());
+                                return;
+                            }
+
+                            children.push(...entries);
+                            readBatch();
+                        }, () => resolve([]));
+                    }
+
+                    readBatch();
+                });
+            }
+
+            return Promise.resolve([]);
+        }
+
+        function addFiles(files) {
+            if (!selectedWorkflow) {
+                showStatus('Bitte zuerst einen Workflow auswählen.', 'error');
+                return;
+            }
+
+            const acceptedFiles = [];
+            const rejectedFiles = [];
+
+            files.forEach(file => {
+                if (isAcceptedFileType(file)) {
+                    acceptedFiles.push(file);
                 } else {
-                    showStatus(`${plugin.name} erfolgreich ausgeführt!`, 'success');
+                    rejectedFiles.push(file.name);
+                }
+            });
+
+            const existingKeys = new Set(selectedFiles.map(file => fileKey(file)));
+            acceptedFiles.forEach(file => {
+                const key = fileKey(file);
+                if (!existingKeys.has(key)) {
+                    selectedFiles.push(file);
+                    existingKeys.add(key);
+                }
+            });
+
+            if (rejectedFiles.length > 0) {
+                showStatus(`Dateityp nicht erlaubt: ${rejectedFiles.slice(0, 3).join(', ')}`, 'error');
+            } else if (acceptedFiles.length > 0) {
+                showStatus(`${acceptedFiles.length} Datei(en) hinzugefügt.`, 'info');
+            }
+
+            renderSelectedFiles();
+            updateStartButtonState();
+        }
+
+        function fileKey(file) {
+            return `${file.name}-${file.size}-${file.lastModified}`;
+        }
+
+        function isAcceptedFileType(file) {
+            const acceptedTypes = (selectedWorkflow?.acceptedFileTypes || []).map(type => type.toLowerCase());
+            if (acceptedTypes.length === 0) {
+                return true;
+            }
+
+            const extensionIndex = file.name.lastIndexOf('.');
+            if (extensionIndex === -1) {
+                return false;
+            }
+
+            const extension = file.name.slice(extensionIndex).toLowerCase();
+            return acceptedTypes.includes(extension);
+        }
+
+        function updateInputAcceptAttribute() {
+            const fileInput = document.getElementById('file-input');
+            const folderInput = document.getElementById('folder-input');
+            if (!fileInput || !folderInput) {
+                return;
+            }
+
+            const acceptedTypes = selectedWorkflow?.acceptedFileTypes || [];
+            const acceptValue = acceptedTypes.join(',');
+            fileInput.setAttribute('accept', acceptValue);
+            folderInput.setAttribute('accept', acceptValue);
+        }
+
+        function renderSelectedFiles() {
+            const selectedFilesContainer = document.getElementById('selected-files');
+            if (!selectedFilesContainer) {
+                return;
+            }
+
+            if (selectedFiles.length === 0) {
+                selectedFilesContainer.innerHTML = '<div class="helper-text">Noch keine Dateien ausgewählt.</div>';
+                return;
+            }
+
+            selectedFilesContainer.innerHTML = `
+                <ul>
+                    ${selectedFiles.map(file => `<li>${file.name}</li>`).join('')}
+                </ul>
+            `;
+        }
+
+        function updateStartButtonState() {
+            const startButton = document.getElementById('start-button');
+            if (!startButton) {
+                return;
+            }
+            startButton.disabled = !(selectedWorkflow && selectedFiles.length > 0);
+        }
+
+        function escapeHtml(value) {
+            return String(value)
+                .replaceAll('&', '&amp;')
+                .replaceAll('<', '&lt;')
+                .replaceAll('>', '&gt;')
+                .replaceAll('"', '&quot;')
+                .replaceAll("'", '&#39;');
+        }
+
+        function formatElapsed(startedAt, finishedAt = null) {
+            if (!startedAt) {
+                return '—';
+            }
+            const end = finishedAt || Date.now();
+            const durationMs = Math.max(0, end - startedAt);
+            const totalSeconds = Math.floor(durationMs / 1000);
+            const minutes = Math.floor(totalSeconds / 60);
+            const seconds = totalSeconds % 60;
+            return `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+        }
+
+        function ensureExecutionTimer() {
+            if (executionTimer) {
+                return;
+            }
+            executionTimer = window.setInterval(() => {
+                const hasRunning = executionItems.some(item => item.status === 'running');
+                if (!hasRunning) {
+                    clearInterval(executionTimer);
+                    executionTimer = null;
+                    return;
+                }
+                renderExecutionList();
+            }, 1000);
+        }
+
+        async function parseResponsePayload(response) {
+            const contentType = response.headers.get('content-type') || '';
+
+            if (contentType.includes('application/json')) {
+                try {
+                    const json = await response.json();
+                    return { json, text: '' };
+                } catch {
+                    return { json: null, text: '' };
+                }
+            }
+
+            try {
+                const text = await response.text();
+                if (!text) {
+                    return { json: null, text: '' };
+                }
+
+                try {
+                    return { json: JSON.parse(text), text };
+                } catch {
+                    return { json: null, text };
+                }
+            } catch {
+                return { json: null, text: '' };
+            }
+        }
+
+        function extractErrorMessage(payload, statusCode) {
+            if (payload.json && typeof payload.json === 'object') {
+                if (typeof payload.json.error === 'string' && payload.json.error) {
+                    return payload.json.error;
+                }
+                if (typeof payload.json.message === 'string' && payload.json.message) {
+                    return payload.json.message;
+                }
+            }
+            if (payload.text) {
+                return payload.text;
+            }
+            return `HTTP ${statusCode}`;
+        }
+
+        function deriveTranscriptionOutputPath(sharedPath) {
+            if (!sharedPath || !sharedPath.startsWith('/data/shared/eingang/')) {
+                return '';
+            }
+
+            const fileName = sharedPath.split('/').pop() || '';
+            const dotIndex = fileName.lastIndexOf('.');
+            const stem = dotIndex > 0 ? fileName.slice(0, dotIndex) : fileName;
+            if (!stem) {
+                return '';
+            }
+
+            return `/data/shared/berichte/${stem}.txt`;
+        }
+
+        function extractOutputDetails(payload) {
+            const json = payload.json;
+            if (!json || typeof json !== 'object') {
+                return { outputPath: '', outputText: payload.text ? payload.text.slice(0, 200) : '' };
+            }
+
+            const pathCandidates = [json.transkript_datei, json.output_file, json.result_file]
+                .filter(value => typeof value === 'string' && value.length > 0);
+            const outputPath = pathCandidates[0] || '';
+
+            let outputText = '';
+            if (typeof json.bericht === 'string') {
+                outputText = json.bericht.slice(0, 200);
+            } else if (json.bericht && typeof json.bericht === 'object') {
+                outputText = JSON.stringify(json.bericht).slice(0, 200);
+            } else if (typeof json.transkript === 'string') {
+                outputText = json.transkript.slice(0, 200);
+            } else if (payload.text) {
+                outputText = payload.text.slice(0, 200);
+            }
+
+            return { outputPath, outputText };
+        }
+
+        function renderExecutionList() {
+            const container = document.getElementById('execution-results');
+            const clearResultsButton = document.getElementById('clear-results-btn');
+            if (!container) {
+                return;
+            }
+
+            if (clearResultsButton) {
+                clearResultsButton.disabled = executionItems.length === 0;
+            }
+
+            if (executionItems.length === 0) {
+                container.innerHTML = '<div class="helper-text">Noch keine Ausführungen gestartet.</div>';
+                return;
+            }
+
+            const itemsToRender = [...executionItems].reverse();
+
+            container.innerHTML = `
+                <ul class="execution-list">
+                    ${itemsToRender.map(item => {
+                        const outputActionPath = item.outputPath || '';
+                        const statusLabel = item.status === 'queued'
+                            ? 'wartet'
+                            : item.status === 'running'
+                                ? 'läuft'
+                                : item.status === 'success'
+                                    ? 'fertig'
+                                    : 'fehler';
+
+                        const durationLabel = item.status === 'running'
+                            ? `Läuft seit ${formatElapsed(item.startedAt)}`
+                            : item.startedAt
+                                ? `Dauer ${formatElapsed(item.startedAt, item.finishedAt)}`
+                                : 'Noch nicht gestartet';
+
+                        return `
+                            <li class="execution-item">
+                                <div class="execution-item-top">
+                                    <span class="execution-name">${escapeHtml(item.fileName)}</span>
+                                    <span class="execution-status ${item.status}">${statusLabel}</span>
+                                </div>
+                                <div class="execution-meta">${durationLabel}</div>
+                                ${item.sharedPath ? `<div class="execution-output">Input: <code>${escapeHtml(item.sharedPath)}</code></div>` : ''}
+                                ${item.outputPath ? `<div class="execution-output">Output: <code>${escapeHtml(item.outputPath)}</code></div>` : ''}
+                                ${item.outputText ? `<div class="execution-output">Vorschau: ${escapeHtml(item.outputText)}</div>` : ''}
+                                ${item.error ? `<div class="execution-error">${escapeHtml(item.error)}</div>` : ''}
+                                ${(outputActionPath || item.sharedPath) ? `<div class="execution-actions">${outputActionPath ? `<button type="button" class="secondary open-file-btn" data-path="${escapeHtml(outputActionPath)}">Bericht öffnen</button><button type="button" class="secondary copy-path-btn" data-path="${escapeHtml(outputActionPath)}">Output-Pfad kopieren</button>` : ''}${item.sharedPath ? `<button type="button" class="secondary copy-path-btn" data-path="${escapeHtml(item.sharedPath)}">Input-Pfad kopieren</button>` : ''}</div>` : ''}
+                            </li>
+                        `;
+                    }).join('')}
+                </ul>
+            `;
+        }
+
+        async function uploadSelectedFiles() {
+            const formData = new FormData();
+            selectedFiles.forEach(file => {
+                formData.append('files', file, file.name);
+            });
+
+            const response = await fetch(`${API_URL}/api/files/upload`, {
+                method: 'POST',
+                body: formData
+            });
+
+            if (!response.ok) {
+                let errorText = '';
+                try {
+                    errorText = await response.text();
+                } catch {
+                    errorText = `HTTP ${response.status}`;
+                }
+                throw new Error(`Upload fehlgeschlagen: ${errorText || `HTTP ${response.status}`}`);
+            }
+
+            const result = await response.json();
+            return result.files || [];
+        }
+
+        function normalizeLanguageForWebhook(value) {
+            if (!value) {
+                return 'Deutsch';
+            }
+            const lowered = String(value).trim().toLowerCase();
+            if (lowered === 'english' || lowered === 'en' || lowered === 'englisch') {
+                return 'Englisch';
+            }
+            return 'Deutsch';
+        }
+
+        async function ensureTranscriptionWorkflowSynced() {
+            if (transcriptionWorkflowSynced || selectedWorkflow?.id !== 'transkription') {
+                return;
+            }
+
+            const response = await fetch(`${API_URL}/api/workflows/sync/transkription`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({})
+            });
+
+            const payload = await parseResponsePayload(response);
+            if (!response.ok) {
+                const message = extractErrorMessage(payload, response.status);
+                throw new Error(`Workflow-Sync fehlgeschlagen: ${message}`);
+            }
+
+            transcriptionWorkflowSynced = true;
+        }
+
+        async function startPipeline() {
+            if (!selectedWorkflow || selectedFiles.length === 0) {
+                showStatus('Bitte Workflow und mindestens eine Datei auswählen.', 'error');
+                return;
+            }
+
+            const startButton = document.getElementById('start-button');
+            startButton.disabled = true;
+            showStatus(`Lade Dateien für ${selectedWorkflow.name} hoch...`, 'info');
+
+            try {
+                await ensureTranscriptionWorkflowSynced();
+                const uploadedFiles = await uploadSelectedFiles();
+
+                if (uploadedFiles.length === 0) {
+                    throw new Error('Keine Dateien hochgeladen');
+                }
+
+                executionItems = uploadedFiles.map(uploadedFile => ({
+                    id: uploadedFile.stored_name,
+                    fileName: uploadedFile.original_name,
+                    sharedPath: uploadedFile.shared_path,
+                    status: 'queued',
+                    startedAt: null,
+                    finishedAt: null,
+                    error: '',
+                    outputPath: '',
+                    outputText: ''
+                }));
+
+                renderExecutionList();
+                ensureExecutionTimer();
+
+                let startedCount = 0;
+                let failedCount = 0;
+
+                for (const uploadedFile of uploadedFiles) {
+                    const executionItem = executionItems.find(item => item.id === uploadedFile.stored_name);
+                    if (executionItem) {
+                        executionItem.status = 'running';
+                        executionItem.startedAt = Date.now();
+                        executionItem.finishedAt = null;
+                        executionItem.error = '';
+                        renderExecutionList();
+                    }
+
+                    const payload = {
+                        ...parameterValues,
+                        workflow_id: selectedWorkflow.id || '',
+                        dateipfad: uploadedFile.shared_path
+                    };
+
+                    payload.language = normalizeLanguageForWebhook(payload.language);
+
+                    if (!payload.modell) {
+                        payload.modell = 'small';
+                    }
+
+                    const response = await fetch(selectedWorkflow.webhook, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify(payload)
+                    });
+
+                    const responsePayload = await parseResponsePayload(response);
+
+                    if (!response.ok) {
+                        const errorBody = extractErrorMessage(responsePayload, response.status);
+                        if (executionItem) {
+                            executionItem.status = 'error';
+                            executionItem.finishedAt = Date.now();
+                            executionItem.error = errorBody;
+                            renderExecutionList();
+                        }
+                        failedCount += 1;
+                        continue;
+                    }
+
+                    if (executionItem) {
+                        const outputDetails = extractOutputDetails(responsePayload);
+                        const derivedOutputPath = selectedWorkflow?.id === 'transkription'
+                            ? deriveTranscriptionOutputPath(executionItem.sharedPath)
+                            : '';
+
+                        executionItem.status = 'success';
+                        executionItem.finishedAt = Date.now();
+                        executionItem.error = '';
+                        executionItem.outputPath = outputDetails.outputPath || derivedOutputPath;
+                        executionItem.outputText = outputDetails.outputText;
+                        renderExecutionList();
+                    }
+
+                    startedCount += 1;
+                }
+
+                if (failedCount > 0) {
+                    showStatus(`${selectedWorkflow.name}: ${startedCount} fertig, ${failedCount} mit Fehler.`, 'error');
+                } else {
+                    showStatus(`${selectedWorkflow.name} für ${startedCount} Datei(en) gestartet.`, 'success');
                 }
 
             } catch (error) {
                 showStatus(`Fehler: ${error.message}`, 'error');
+            } finally {
+                renderExecutionList();
+                updateStartButtonState();
             }
         }
 
@@ -227,7 +1101,7 @@
             }, 3000);
         }
 
-        loadPlugins();
+        loadWorkflows();
     </script>
 </body>
 </html>

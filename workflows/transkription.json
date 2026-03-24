@@ -1,0 +1,21 @@
+{
+  "id": "transkription",
+  "name": "Transkription & Report",
+  "description": "Transkribiert Audiodateien und erstellt einen strukturierten Report",
+  "webhook": "http://localhost:5678/webhook/audio-transkription",
+  "acceptedFileTypes": [".mp3", ".mp4", ".wav", ".m4a"],
+  "parameters": [
+    {
+      "key": "output_format",
+      "label": "Berichtsformat",
+      "type": "dropdown",
+      "options": ["DOCX", "PDF", "HTML"]
+    },
+    {
+      "key": "language",
+      "label": "Sprache",
+      "type": "dropdown",
+      "options": ["Deutsch", "Englisch"]
+    }
+  ]
+}
